@@ -246,6 +246,10 @@ export class VoipAgent {
         if (!number && partner) {
             phone_number = partner.phone;
         }
+        if (!phone_number && this.voip.activity) {
+            // Activity of a document without contact phone
+            phone_number = this.voip.activity.main_phone;
+        }
         // The caller hears the ringback while the other side is ringing
         this.playTone("ringbacktone");
         await this.createCall({
