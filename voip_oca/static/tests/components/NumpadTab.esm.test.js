@@ -53,7 +53,10 @@ test("Play the ringback tone while an outgoing call is ringing", async () => {
     });
     patchWithCleanup(window.HTMLMediaElement.prototype, {
         play() {
-            expect.step(new URL(this.src).pathname);
+            // Muted: the first click on the page only makes the tone ready
+            if (!this.muted) {
+                expect.step(new URL(this.src).pathname);
+            }
             return Promise.resolve();
         },
         pause() {
